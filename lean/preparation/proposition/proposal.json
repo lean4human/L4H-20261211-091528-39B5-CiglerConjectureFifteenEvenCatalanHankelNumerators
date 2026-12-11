@@ -1,0 +1,141 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $C(x)=\\sum_{n\\ge 0}\\frac{1}{n+1}\\binom{2n}{n}x^n$ be the Catalan generating series. For a positive integer $r$ and an integer $t$, define $C_{r,t}=[x^t]C(x)^r$ if $t\\ge 0$, and $C_{r,t}=0$ if $t<0$.",
+      "id": "catalan-coefficients",
+      "lean_fragment": "let catalan : PowerSeries ℂ :=\n    PowerSeries.catalanSeries.map (Nat.castRingHom ℂ)\n  let catalanPowerCoeff : ℕ → ℤ → ℂ := fun r t =>\n    if 0 ≤ t then PowerSeries.coeff t.toNat (catalan ^ r) else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer shift $m$ and each nonnegative integer $n$, put\n$$D_{r,m}(n)=\\det\\bigl(C_{r,i+j+m}\\bigr)_{0\\le i,j<n},\\qquad D_{r,m}(0)=1.$$",
+      "id": "shifted-hankel-determinants",
+      "lean_fragment": "let hankel : ℕ → ℤ → ℕ → ℂ := fun r m n =>\n    (Matrix.of fun i j : Fin n => catalanPowerCoeff r ((i : ℤ) + j + m)).det",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For integers $j\\ge 3$ and $t\\ge 0$, the second polygonal number is\n$$\\pi_j(t)=\\frac{t\\bigl((j-2)t+(j-4)\\bigr)}{2}.$$",
+      "id": "second-polygonal-number",
+      "lean_fragment": "let secondPolygonal : ℤ → ℤ → ℚ := fun j t =>\n    (t : ℚ) * (((j : ℚ) - 2) * (t : ℚ) + ((j : ℚ) - 4)) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A nonzero polynomial $P$ of degree $d$ is palindromic if $x^dP(x^{-1})=P(x)$ for every nonzero $x\\in\\mathbb C$, and skew-palindromic if $x^dP(x^{-1})=-P(x)$ for every such $x$.",
+      "id": "reciprocity-definitions",
+      "lean_fragment": "let palindromic : Polynomial ℂ → ℕ → Prop := fun p d =>\n    ∀ x : ℂ, x ≠ 0 → x ^ d * p.eval x⁻¹ = p.eval x\n  let skewPalindromic : Polynomial ℂ → ℕ → Prop := fun p d =>\n    ∀ x : ℂ, x ≠ 0 → x ^ d * p.eval x⁻¹ = -p.eval x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every pair of integers $k\\ge 1$ and $m\\ge 1-k$, Cigler conjectures that there is a polynomial $P_{2k,m}(x)$",
+      "id": "parameter-domain-and-witness",
+      "lean_fragment": "∀ k m : ℤ, 1 ≤ k → 1 - k ≤ m →\n    ∃ p : Polynomial ℂ, ∃ d : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\mathbb C$.\n$$\\left(1-(-1)^{\\binom{k}{2}}x^k\\right)^{\\binom{k+m}{2}+1}\n\\sum_{n\\ge 0}D_{2k,m}(n)x^n=P_{2k,m}(x).$$",
+      "id": "formal-series-identity",
+      "lean_fragment": "(1 - (-1 : PowerSeries ℂ) ^ (k.toNat.choose 2) * PowerSeries.X ^ k.toNat) ^\n          ((k + m).toNat.choose 2 + 1) * PowerSeries.mk (hankel (2 * k).toNat m) =\n        (p : PowerSeries ℂ) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its degree is exactly $\\pi_{k+2}(m+k-1)$.",
+      "id": "exact-degree",
+      "lean_fragment": "p.degree = (d : WithBot ℕ) ∧\n      (d : ℚ) = secondPolygonal (k + 2) (m + k - 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is either palindromic or skew-palindromic, with the following further requirements.",
+      "id": "reciprocity-disjunction",
+      "lean_fragment": "(palindromic p d ∨ skewPalindromic p d) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- If $k\\equiv 1\\pmod 4$, it is palindromic for every allowed $m$.",
+      "id": "reciprocity-order-residue-one",
+      "lean_fragment": "(k % 4 = 1 → palindromic p d) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- If $k\\equiv 0\\pmod 4$, it is palindromic for odd $m$ and skew-palindromic for even $m$.",
+      "id": "reciprocity-order-residue-zero",
+      "lean_fragment": "(k % 4 = 0 → Odd m → palindromic p d) ∧\n      (k % 4 = 0 → Even m → skewPalindromic p d) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- If $k\\equiv 2\\pmod 4$, it is palindromic for $m\\equiv 0\\pmod 4$ or $m\\equiv 3\\pmod 4$.",
+      "id": "reciprocity-order-residue-two",
+      "lean_fragment": "(k % 4 = 2 → (m % 4 = 0 ∨ m % 4 = 3) → palindromic p d) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "- If $k\\equiv 3\\pmod 4$, it is palindromic for $m\\equiv 1\\pmod 4$ or $m\\equiv 2\\pmod 4$.",
+      "id": "reciprocity-order-residue-three",
+      "lean_fragment": "(k % 4 = 3 → (m % 4 = 1 ∨ m % 4 = 2) → palindromic p d)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c6a95c4ce9346612008c01a4b35452c65920b665",
+  "reading": {
+    "en": {
+      "contribution": "The conjecture specifies one polynomial for all determinant sizes at each allowed shift. It predicts its exact degree by a second polygonal number and identifies cases of palindromic and skew-palindromic reciprocity.",
+      "credit": "Johann Cigler posed the conjecture in the second version of his 2023 preprint. The paper credits Johann Cigler and Christian Krattenthaler for the determinant evaluation at the least allowed shift.",
+      "motivation": "Cigler used experiments with shifted Hankel determinants to predict an exact numerator for the full generating series of each even Catalan convolution power. Its degree measures where the numerator stops and its reciprocity relates coefficients at opposite ends.",
+      "statement": "For every pair of integers $k\\ge 1$ and $m\\ge 1-k$, Cigler conjectures that there is a polynomial $P_{2k,m}(x)$ such that the following identity holds in the ring of formal power series over $\\mathbb C$.\n$$\\left(1-(-1)^{\\binom{k}{2}}x^k\\right)^{\\binom{k+m}{2}+1}\n\\sum_{n\\ge 0}D_{2k,m}(n)x^n=P_{2k,m}(x).$$\nIts degree is exactly $\\pi_{k+2}(m+k-1)$. It is either palindromic or skew-palindromic, with the following further requirements.\n\n- If $k\\equiv 1\\pmod 4$, it is palindromic for every allowed $m$.\n- If $k\\equiv 0\\pmod 4$, it is palindromic for odd $m$ and skew-palindromic for even $m$.\n- If $k\\equiv 2\\pmod 4$, it is palindromic for $m\\equiv 0\\pmod 4$ or $m\\equiv 3\\pmod 4$.\n- If $k\\equiv 3\\pmod 4$, it is palindromic for $m\\equiv 1\\pmod 4$ or $m\\equiv 2\\pmod 4$.",
+      "title": "Cigler’s Conjecture Fifteen on Hankel generating functions for even Catalan powers"
+    },
+    "zh": {
+      "contribution": "对每个允许的卷积阶和位移，猜想用同一个分子对应所有行列式阶数。它以第二多边形数给出分子的确切次数，并按同余类规定何时回文或反回文。",
+      "credit": "Johann Cigler 在二〇二三年发表的第二版预印本中提出这项猜想。论文将最小允许位移处的行列式求值归功于 Johann Cigler 和 Christian Krattenthaler。",
+      "motivation": "Cigler 根据带位移汉克尔行列式的计算实验，猜测每个偶次卡塔兰数卷积幂的完整生成级数都有一个确切的多项式分子。分子的次数决定其最高非零项的位置，回文性则描述两端对应系数的关系。",
+      "statement": "Cigler 猜想，对每对满足 $k\\ge 1$ 和 $m\\ge 1-k$ 的整数 $k,m$，都存在多项式 $P_{2k,m}(x)$，使下面的等式在 $\\mathbb C$ 上的形式幂级数环中成立。\n$$\\left(1-(-1)^{\\binom{k}{2}}x^k\\right)^{\\binom{k+m}{2}+1}\n\\sum_{n\\ge 0}D_{2k,m}(n)x^n=P_{2k,m}(x).$$\n它的次数恰为 $\\pi_{k+2}(m+k-1)$，并且是回文或反回文多项式，还须满足以下条件。\n\n- 若 $k\\equiv 1\\pmod 4$，则对每个允许的 $m$，它都是回文多项式。\n- 若 $k\\equiv 0\\pmod 4$，则 $m$ 为奇数时它是回文多项式，$m$ 为偶数时它是反回文多项式。\n- 若 $k\\equiv 2\\pmod 4$，则 $m\\equiv 0\\pmod 4$ 或 $m\\equiv 3\\pmod 4$ 时它是回文多项式。\n- 若 $k\\equiv 3\\pmod 4$，则 $m\\equiv 1\\pmod 4$ 或 $m\\equiv 2\\pmod 4$ 时它是回文多项式。",
+      "title": "Cigler 关于卡塔兰数偶次卷积幂的汉克尔行列式生成函数的猜想十五"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-091528-39B5-CiglerConjectureFifteenEvenCatalanHankelNumerators",
+  "review_scope": {
+    "boundary_cases": "The least shift is included and yields a degree-zero numerator. The published boundary evaluation yields the constant one. At the least order the formula uses triangular numbers and includes the empty determinant, which is one.",
+    "correspondence": {
+      "conclusion": "One polynomial for each permitted pair satisfies the full formal series identity, has the prescribed actual degree, and obeys the reciprocity disjunction and all stated residue implications.",
+      "correspondence": "Lean indexes coefficients by natural powers after testing the integer index, forms a determinant on two copies of the same finite index type, and uses the coefficient sequence of all sizes. It explicitly identifies the actual polynomial degree and evaluates reciprocity at that degree.",
+      "definitions": "The Catalan ordinary series and its convolution coefficients are given on printed page one, including the zero extension and Equation Two. Printed page nine defines second polygonal numbers and both forms of reciprocity.",
+      "hypotheses": "Both parameters are integers. The first is at least one and the shift is at least one minus the first parameter. The order is twice the first parameter. Reciprocity is evaluated away from zero.",
+      "reviewer": "site-review-m8IhZoZv98EaCOUkHQEnqvxLBRHIOkD0vOEyPGiVrko",
+      "scope": "This covers every clause of the independently numbered Conjecture Fifteen. The subsequent order-two reduction, low-shift formulas and examples are specializations. Equation Thirty and the related exact-degree refutation concern the separately numbered odd-order conjecture.",
+      "source_statement": "Johann Cigler, arXiv version two, printed page nine, Section Three, Conjecture Fifteen. Equation Twenty-Eight and the subsequent paragraphs give the complete even-order conjecture."
+    },
+    "dependencies": "Mathlib supplies the Catalan series, natural-to-complex coefficient map, formal series operations, determinant, polynomial degree and evaluation, and integer congruence and parity. No result proving or refuting this conjecture is assumed.",
+    "domains": "Parameters and shifts are integers, whereas the powers and matrix sizes are natural numbers. Power series and polynomials are over the complex numbers. The second polygonal expression uses rational arithmetic, preserving the negative summand in the triangular case.",
+    "nonvacuity": "The least order and zero shift satisfy the hypotheses. The sum includes its nonzero constant term. The required actual degree also rules out the bottom degree of the zero polynomial.",
+    "preparer": "site-publication-c6a95c4ce9346612008c01a4b35452c65920b665",
+    "reviewer": "site-review-m8IhZoZv98EaCOUkHQEnqvxLBRHIOkD0vOEyPGiVrko",
+    "source_sha256": "ae6a419a2f6e06f0a42d5df5c7c9b22f2ee560bda5e630751a4e4a5334125c50",
+    "target_digest": "365f1f4a6b76237ea5dc5c944e48b4e42a5f49164ba34376b0412cedea727993"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Johann Cigler"
+    ],
+    "locator": "Section Three, Conjecture Fifteen, Equation Twenty-Eight and the degree and reciprocity clauses that follow it, on printed page nine. Equations One and Two on printed page one define the coefficients and determinants.",
+    "path": "README.md",
+    "prior_credit": "Johann Cigler posed the conjecture. The paper attributes the determinant evaluation at the lowest allowed shift to Johann Cigler and Christian Krattenthaler.",
+    "revision": "c6a95c4ce9346612008c01a4b35452c65920b665",
+    "sha256": "ae6a419a2f6e06f0a42d5df5c7c9b22f2ee560bda5e630751a4e4a5334125c50"
+  },
+  "source_digest": "ae6a419a2f6e06f0a42d5df5c7c9b22f2ee560bda5e630751a4e4a5334125c50",
+  "sources": {
+    "README.md": {
+      "sha256": "ae6a419a2f6e06f0a42d5df5c7c9b22f2ee560bda5e630751a4e4a5334125c50"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let catalan : PowerSeries ℂ :=\n    PowerSeries.catalanSeries.map (Nat.castRingHom ℂ)\n  let catalanPowerCoeff : ℕ → ℤ → ℂ := fun r t =>\n    if 0 ≤ t then PowerSeries.coeff t.toNat (catalan ^ r) else 0\n  let hankel : ℕ → ℤ → ℕ → ℂ := fun r m n =>\n    (Matrix.of fun i j : Fin n => catalanPowerCoeff r ((i : ℤ) + j + m)).det\n  let secondPolygonal : ℤ → ℤ → ℚ := fun j t =>\n    (t : ℚ) * (((j : ℚ) - 2) * (t : ℚ) + ((j : ℚ) - 4)) / 2\n  let palindromic : Polynomial ℂ → ℕ → Prop := fun p d =>\n    ∀ x : ℂ, x ≠ 0 → x ^ d * p.eval x⁻¹ = p.eval x\n  let skewPalindromic : Polynomial ℂ → ℕ → Prop := fun p d =>\n    ∀ x : ℂ, x ≠ 0 → x ^ d * p.eval x⁻¹ = -p.eval x\n  ∀ k m : ℤ, 1 ≤ k → 1 - k ≤ m →\n    ∃ p : Polynomial ℂ, ∃ d : ℕ,\n      (1 - (-1 : PowerSeries ℂ) ^ (k.toNat.choose 2) * PowerSeries.X ^ k.toNat) ^\n          ((k + m).toNat.choose 2 + 1) * PowerSeries.mk (hankel (2 * k).toNat m) =\n        (p : PowerSeries ℂ) ∧\n      p.degree = (d : WithBot ℕ) ∧\n      (d : ℚ) = secondPolygonal (k + 2) (m + k - 1) ∧\n      (palindromic p d ∨ skewPalindromic p d) ∧\n      (k % 4 = 1 → palindromic p d) ∧\n      (k % 4 = 0 → Odd m → palindromic p d) ∧\n      (k % 4 = 0 → Even m → skewPalindromic p d) ∧\n      (k % 4 = 2 → (m % 4 = 0 ∨ m % 4 = 3) → palindromic p d) ∧\n      (k % 4 = 3 → (m % 4 = 1 ∨ m % 4 = 2) → palindromic p d)\n",
+    "state": "preparing",
+    "target_digest": "365f1f4a6b76237ea5dc5c944e48b4e42a5f49164ba34376b0412cedea727993"
+  },
+  "target_id": "proposition"
+}
