@@ -24,6 +24,30 @@
           "value": "该猜想为每个允许的位移和偶次卷积幂的完整汉克尔行列式生成级数指定一个分子，并预言这个分子的确切次数及其回文性条件。"
         }
       },
+      "review": {
+        "boundary_cases": "The least shift is included and yields a degree-zero numerator. The published boundary evaluation yields the constant one. At the least order the formula uses triangular numbers and includes the empty determinant, which is one.",
+        "correspondence": {
+          "conclusion": "One polynomial for each permitted pair satisfies the full formal series identity, has the prescribed actual degree, and obeys the reciprocity disjunction and all stated residue implications.",
+          "correspondence": "Lean indexes coefficients by natural powers after testing the integer index, forms a determinant on two copies of the same finite index type, and uses the coefficient sequence of all sizes. It explicitly identifies the actual polynomial degree and evaluates reciprocity at that degree.",
+          "definitions": "The Catalan ordinary series and its convolution coefficients are given on printed page one, including the zero extension and Equation Two. Printed page nine defines second polygonal numbers and both forms of reciprocity.",
+          "hypotheses": "Both parameters are integers. The first is at least one and the shift is at least one minus the first parameter. The order is twice the first parameter. Reciprocity is evaluated away from zero.",
+          "reviewer": "site-review-m8IhZoZv98EaCOUkHQEnqvxLBRHIOkD0vOEyPGiVrko",
+          "scope": "This covers every clause of the independently numbered Conjecture Fifteen. The subsequent order-two reduction, low-shift formulas and examples are specializations. Equation Thirty and the related exact-degree refutation concern the separately numbered odd-order conjecture.",
+          "source_statement": "Johann Cigler, arXiv version two, printed page nine, Section Three, Conjecture Fifteen. Equation Twenty-Eight and the subsequent paragraphs give the complete even-order conjecture."
+        },
+        "dependencies": "Mathlib supplies the Catalan series, natural-to-complex coefficient map, formal series operations, determinant, polynomial degree and evaluation, and integer congruence and parity. No result proving or refuting this conjecture is assumed.",
+        "domains": "Parameters and shifts are integers, whereas the powers and matrix sizes are natural numbers. Power series and polynomials are over the complex numbers. The second polygonal expression uses rational arithmetic, preserving the negative summand in the triangular case.",
+        "evidence": {
+          "audit_sha256": "52295a8e4061502165efdb561bd78ecace4c0d29a4c9d151b328ba77654f1ae5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c566dd205643ab606def23e8e213cbdc95b5e57bdc26543a7a0552c8f5cd1640"
+        },
+        "nonvacuity": "The least order and zero shift satisfy the hypotheses. The sum includes its nonzero constant term. The required actual degree also rules out the bottom degree of the zero polynomial.",
+        "preparer": "site-publication-c6a95c4ce9346612008c01a4b35452c65920b665",
+        "reviewer": "site-review-m8IhZoZv98EaCOUkHQEnqvxLBRHIOkD0vOEyPGiVrko",
+        "source_sha256": "ae6a419a2f6e06f0a42d5df5c7c9b22f2ee560bda5e630751a4e4a5334125c50",
+        "target_digest": "365f1f4a6b76237ea5dc5c944e48b4e42a5f49164ba34376b0412cedea727993"
+      },
       "source": {
         "authors": [
           "Johann Cigler"
@@ -34,7 +58,7 @@
         "revision": "c6a95c4ce9346612008c01a4b35452c65920b665",
         "sha256": "ae6a419a2f6e06f0a42d5df5c7c9b22f2ee560bda5e630751a4e4a5334125c50"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "365f1f4a6b76237ea5dc5c944e48b4e42a5f49164ba34376b0412cedea727993"
     }
   }
