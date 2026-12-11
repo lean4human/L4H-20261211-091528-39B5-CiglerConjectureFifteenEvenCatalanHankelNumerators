@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-091528-39B5-CiglerConjectureFifteenEvenCatalanHankelNumerators",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of integers $k\\ge 1$ and $m\\ge 1-k$, Cigler conjectures that there is a polynomial $P_{2k,m}(x)$ such that the following identity holds in the ring of formal power series over $\\mathbb C$.\n$$\\left(1-(-1)^{\\binom{k}{2}}x^k\\right)^{\\binom{k+m}{2}+1}\n\\sum_{n\\ge 0}D_{2k,m}(n)x^n=P_{2k,m}(x).$$\nIts degree is exactly $\\pi_{k+2}(m+k-1)$. It is either palindromic or skew-palindromic, with the following further requirements.\n\n- If $k\\equiv 1\\pmod 4$, it is palindromic for every allowed $m$.\n- If $k\\equiv 0\\pmod 4$, it is palindromic for odd $m$ and skew-palindromic for even $m$.\n- If $k\\equiv 2\\pmod 4$, it is palindromic for $m\\equiv 0\\pmod 4$ or $m\\equiv 3\\pmod 4$.\n- If $k\\equiv 3\\pmod 4$, it is palindromic for $m\\equiv 1\\pmod 4$ or $m\\equiv 2\\pmod 4$.",
+          "title": "Cigler’s Conjecture Fifteen on Hankel generating functions for even Catalan powers",
+          "value": "The conjecture specifies a single numerator for the full Hankel determinant series at each allowed shift and even convolution order. It predicts the exact degree and gives reciprocity conditions on that numerator."
+        },
+        "zh": {
+          "statement": "Cigler 猜想，对每对满足 $k\\ge 1$ 和 $m\\ge 1-k$ 的整数 $k,m$，都存在多项式 $P_{2k,m}(x)$，使下面的等式在 $\\mathbb C$ 上的形式幂级数环中成立。\n$$\\left(1-(-1)^{\\binom{k}{2}}x^k\\right)^{\\binom{k+m}{2}+1}\n\\sum_{n\\ge 0}D_{2k,m}(n)x^n=P_{2k,m}(x).$$\n它的次数恰为 $\\pi_{k+2}(m+k-1)$，并且是回文或反回文多项式，还须满足以下条件。\n\n- 若 $k\\equiv 1\\pmod 4$，则对每个允许的 $m$，它都是回文多项式。\n- 若 $k\\equiv 0\\pmod 4$，则 $m$ 为奇数时它是回文多项式，$m$ 为偶数时它是反回文多项式。\n- 若 $k\\equiv 2\\pmod 4$，则 $m\\equiv 0\\pmod 4$ 或 $m\\equiv 3\\pmod 4$ 时它是回文多项式。\n- 若 $k\\equiv 3\\pmod 4$，则 $m\\equiv 1\\pmod 4$ 或 $m\\equiv 2\\pmod 4$ 时它是回文多项式。",
+          "title": "Cigler 关于卡塔兰数偶次卷积幂的汉克尔行列式生成函数的猜想十五",
+          "value": "该猜想为每个允许的位移和偶次卷积幂的完整汉克尔行列式生成级数指定一个分子，并预言这个分子的确切次数及其回文性条件。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Johann Cigler"
+        ],
+        "locator": "Section Three, Conjecture Fifteen, Equation Twenty-Eight and the degree and reciprocity clauses that follow it, on printed page nine. Equations One and Two on printed page one define the coefficients and determinants.",
+        "path": "README.md",
+        "prior_credit": "Johann Cigler posed the conjecture. The paper attributes the determinant evaluation at the lowest allowed shift to Johann Cigler and Christian Krattenthaler.",
+        "revision": "c6a95c4ce9346612008c01a4b35452c65920b665",
+        "sha256": "ae6a419a2f6e06f0a42d5df5c7c9b22f2ee560bda5e630751a4e4a5334125c50"
+      },
+      "state": "preparing",
+      "target_digest": "365f1f4a6b76237ea5dc5c944e48b4e42a5f49164ba34376b0412cedea727993"
+    }
+  }
 }
